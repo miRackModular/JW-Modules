@@ -371,20 +371,28 @@ struct BouncyBallDisplay : LightWidget {
 
 	void onButton(const event::Button &e) override {
 		Widget::onButton(e);
-		if (e.action == GLFW_PRESS && e.button == GLFW_MOUSE_BUTTON_LEFT) {
+		if (e.button == GLFW_MOUSE_BUTTON_LEFT) {
+			e.consume(this);
 			if(module){
-				module->paddle.locked = !module->paddle.locked;
+				module->paddle.locked = !(e.action && (e.mods & RACK_MOD_SHIFT));
+
+				if(!module->paddle.locked && !module->inputs[BouncyBalls::PAD_POS_X_INPUT].isConnected()){
+					module->paddle.box.pos.x = -50 + clampfjw(e.pos.x, 50, box.size.x - 50);
+				}
+				if(!module->paddle.locked && !module->inputs[BouncyBalls::PAD_POS_Y_INPUT].isConnected()){
+					module->paddle.box.pos.y = clampfjw(e.pos.y, 0, box.size.y - 10);
+				}				
 			}
 		}
 	}
 
-	void drawLayer(const DrawArgs &args, int layer) override {
+	void draw(const DrawArgs &args) override {
 		//background
 		nvgFillColor(args.vg, nvgRGB(0, 0, 0));
 		nvgBeginPath(args.vg);
 		nvgRect(args.vg, 0, 0, box.size.x, box.size.y);
 		nvgFill(args.vg);
-		if(layer == 1){
+		// if(layer == 1){
 			if(module != NULL){
 				//paddle
 				if(module->paddle.visible){
@@ -441,8 +449,8 @@ struct BouncyBallDisplay : LightWidget {
 					nvgStroke(args.vg);
 				}
 			}
-		}
-		Widget::drawLayer(args, layer);
+		// }
+		// Widget::drawLayer(args, layer);
 	}
 };
 
@@ -603,7 +611,7 @@ void BouncyBallsWidget::appendContextMenu(Menu *menu) {
 		qp->getSeconds = [bbs](){ return bbs->gatePulseLenSec; };
 		qp->setSeconds = [bbs](float v){ bbs->gatePulseLenSec = v; };
 		qp->defaultSeconds = 0.1f;
-		qp->label = "Gate Length";
+		qp->label = ""; //"Gate Length";
 	}
 	gateSlider->box.size.x = 175.0f;
 	menu->addChild(gateSlider);

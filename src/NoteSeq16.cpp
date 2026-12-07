@@ -851,9 +851,9 @@ struct NoteSeq16Display : LightWidget {
 		e.consume(this);
 	}
 
-	void drawLayer(const DrawArgs &args, int layer) override {
+	void draw(const DrawArgs &args) override {
 		// Clip to viewport
-		nvgSave(args.vg);
+		// nvgSave(args.vg);
 		nvgScissor(args.vg, 0, 0, box.size.x, box.size.y);
 
 		// background
@@ -1001,7 +1001,7 @@ struct NoteSeq16Display : LightWidget {
 		}
 		Widget::drawLayer(args, layer);
 		nvgResetScissor(args.vg);
-		nvgRestore(args.vg);
+		// nvgRestore(args.vg);
 	}
 };
 
@@ -1364,7 +1364,7 @@ void NoteSeq16Widget::appendContextMenu(Menu *menu) {
 		qp->getSeconds = [noteSeq16](){ return noteSeq16->gatePulseLenSec; };
 		qp->setSeconds = [noteSeq16](float v){ noteSeq16->gatePulseLenSec = v; };
 		qp->defaultSeconds = 0.1f;
-		qp->label = "Gate Length";
+		qp->label = ""; //"Gate Length";
 	}
 	gateSlider->box.size.x = 175.0f;
 	menu->addChild(gateSlider);

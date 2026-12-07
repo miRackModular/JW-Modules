@@ -183,7 +183,7 @@ struct Arrange16 : Module {
 				json_t *rowNameJ = json_array_get(rowNamesJ, i);
 				if (rowNameJ) {
 					rowNames[i] = json_string_value(rowNameJ);
-					getOutputInfo(MAIN_OUTPUT + i)->description = rowNames[i];
+					// getOutputInfo(MAIN_OUTPUT + i)->description = rowNames[i];
 					dirtyNames[i] = true;
 				}
 			}
@@ -445,25 +445,27 @@ struct Arrange16Display : LightWidget {
 	~Arrange16Display(){
 	}
 	void onButton(const event::Button &e) override {
-		if (module && e.action == GLFW_PRESS && e.button == GLFW_MOUSE_BUTTON_LEFT) {
+		if (module && e.action == GLFW_PRESS && (e.mods & RACK_MOD_SHIFT)) {
 			e.consume(this);
-			// If Shift is held, move playhead to nearest column instead of toggling a cell
-			bool shiftDown = (e.mods & RACK_MOD_MASK) == GLFW_MOD_SHIFT;
-			if (shiftDown) {
-				int clickedCol = int(e.pos.x / CELLW);
-				int seqStart = module->getSeqStart();
-				int seqEnd = module->getSeqEnd();
-				clickedCol = clampijw(clickedCol, seqStart, seqEnd);
-				module->seqPos = clickedCol;
-				module->resetMode = false;
-				module->hitEnd = false;
-				return;
-			}
 			dragPos = e.pos;
 			currentlyTurningOn = !module->isCellOnByDisplayPos(e.pos.x, e.pos.y);
-			module->setCellOnByDisplayPos(e.pos.x, e.pos.y, currentlyTurningOn);
 		}
 	}
+
+	void onClick(const event::Click &e) override {
+		module->setCellOnByDisplayPos(dragPos.x, dragPos.y, currentlyTurningOn);
+		e.consume(this);
+	}
+
+	void onDoubleClick(const event::DoubleClick &e) override {
+		int clickedCol = int(dragPos.x / CELLW);
+		int seqStart = module->getSeqStart();
+		int seqEnd = module->getSeqEnd();
+		clickedCol = clampijw(clickedCol, seqStart, seqEnd);
+		module->seqPos = clickedCol;
+		module->resetMode = false;
+		module->hitEnd = false;
+	}	
 	
 	void onDragStart(const event::DragStart &e) override {
 	}
@@ -471,21 +473,18 @@ struct Arrange16Display : LightWidget {
 	void onDragMove(const event::DragMove &e) override {
 		if(module == NULL) return;
 		bool shiftDown = (APP->window->getMods() & RACK_MOD_MASK) == GLFW_MOD_SHIFT;
-		if (shiftDown) {
-			return; // Do nothing if Shift is held
-		}
 		dragPos = dragPos.plus(e.mouseDelta.div(getAbsoluteZoom()));
 		module->setCellOnByDisplayPos(dragPos.x, dragPos.y, currentlyTurningOn);
 	}
 
-	void drawLayer(const DrawArgs &args, int layer) override {
+	void draw(const DrawArgs &args) override {
 		//background
 		nvgFillColor(args.vg, nvgRGB(0, 0, 0));
 		nvgBeginPath(args.vg);
 		nvgRect(args.vg, 0, 0, box.size.x, box.size.y);
 		nvgFill(args.vg);
 
-		if(layer == 1){
+		// if(layer == 1){
 
 			//grid
 			nvgStrokeColor(args.vg, nvgRGB(60, 70, 73));
@@ -542,8 +541,8 @@ struct Arrange16Display : LightWidget {
 			nvgBeginPath(args.vg);
 			nvgRect(args.vg, pos * CELLW, 0, CELLW, box.size.y);
 			nvgStroke(args.vg);
-		}
-		Widget::drawLayer(args, layer);
+		// }
+		// Widget::drawLayer(args, layer);
 	}
 };
 
@@ -578,7 +577,7 @@ struct RowTextField16 : LedDisplayTextField {
 	void onChange(const ChangeEvent& e) override {
 		if (module) {
 			module->rowNames[i].assign(getText());
-			module->getOutputInfo(Arrange16::MAIN_OUTPUT + i)->description = getText();
+			// module->getOutputInfo(Arrange16::MAIN_OUTPUT + i)->description = getText();
         }
 	}
 };

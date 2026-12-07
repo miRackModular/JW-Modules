@@ -582,7 +582,7 @@ void EightSeqWidget::appendContextMenu(Menu *menu) {
 		qp->getSeconds = [eightSeq](){ return eightSeq->gatePulseLenSec; };
 		qp->setSeconds = [eightSeq](float v){ eightSeq->gatePulseLenSec = v; };
 		qp->defaultSeconds = 0.005f;
-		qp->label = "Gate Length";
+		qp->label = ""; //"Gate Length";
 	}
 	gateSlider->box.size.x = 175.0f;
 	menu->addChild(gateSlider);

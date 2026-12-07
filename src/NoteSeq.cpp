@@ -120,8 +120,9 @@ struct NoteSeq : Module,QuantizeUtils {
 	};
 
 	float displayWidth = 0, displayHeight = 0;
-	float rate = 1.0 / APP->engine->getSampleRate();
-	float lifeRate = 0.5 * APP->engine->getSampleRate();
+	// float rate = 1.0 / APP->engine->getSampleRate();
+	// float lifeRate = 0.5 * APP->engine->getSampleRate();
+	float stime = APP->engine->getSampleTime();
 	long lifeCounter = 0;
 	int seqPos = 0;
 	int channels = 1;
@@ -236,7 +237,7 @@ struct NoteSeq : Module,QuantizeUtils {
 	}
 
 	void onSampleRateChange() override {
-		rate = 1.0 / APP->engine->getSampleRate();
+		stime = APP->engine->getSampleTime();
 	}
 
 	json_t *dataToJson() override {
@@ -328,10 +329,12 @@ struct NoteSeq : Module,QuantizeUtils {
 			clockStep();
 		}
 
-		bool pulse = gatePulse.process(1.0 / args.sampleRate);
+		bool pulse = gatePulse.process(stime);
+		int hi = getFinalHighestNote1to32();
+		int lo = getFinalLowestNote1to32();
 		// ////////////////////////////////////////////// POLY OUTPUTS //////////////////////////////////////////////
 		
-		int *polyYVals = getYValsFromBottomAtSeqPos(params[INCLUDE_INACTIVE_PARAM].getValue());
+		int *polyYVals = getYValsFromBottomAtSeqPos(params[INCLUDE_INACTIVE_PARAM].getValue(), lo, hi);
 		//OLD POLY OUTPUTS
 		for(int i=0;i<POLY;i++){ //param # starts from bottom
 			bool hasVal = polyYVals[i] > -1;
@@ -367,7 +370,7 @@ struct NoteSeq : Module,QuantizeUtils {
 		   outputs[MID_VOCT_OUTPUT].isConnected() || outputs[MID_GATE_OUTPUT].isConnected() ||
 		   outputs[MAX_VOCT_OUTPUT].isConnected() || outputs[MAX_GATE_OUTPUT].isConnected() ||
 		   outputs[RND_VOCT_OUTPUT].isConnected() || outputs[RND_GATE_OUTPUT].isConnected()){
-			int *monoYVals = getYValsFromBottomAtSeqPos(false);
+			int *monoYVals = getYValsFromBottomAtSeqPos(false, lo, hi);
 			bool atLeastOne = monoYVals[0] > -1;
 			if(outputs[MIN_VOCT_OUTPUT].isConnected() && atLeastOne){
 				outputs[MIN_VOCT_OUTPUT].setVoltage(closestVoltageForRow(monoYVals[0]));
@@ -416,9 +419,7 @@ struct NoteSeq : Module,QuantizeUtils {
 		outputs[EOC_OUTPUT].setVoltage((pulse && eocOn) ? 10.0 : 0.0);
 	}
 
-	int * getYValsFromBottomAtSeqPos(bool includeInactive){
-		int finalHigh = getFinalHighestNote1to32();
-		int finalLow = getFinalLowestNote1to32();
+	int * getYValsFromBottomAtSeqPos(bool includeInactive, int finalLow, int finalHigh){
 		ColNotes *cache = includeInactive ? colNotesCache : colNotesCache2;
 		if(cache[seqPos].valid && cache[seqPos].finalHigh == finalHigh && cache[seqPos].finalLow == finalLow){
 			return cache[seqPos].vals;
@@ -871,7 +872,7 @@ struct NoteSeqDisplay : LightWidget {
 	NoteSeqDisplay(){}
 
 	void onButton(const event::Button &e) override {
-		if (e.action == GLFW_PRESS && e.button == GLFW_MOUSE_BUTTON_LEFT) {
+		if (e.action == GLFW_PRESS && e.button == GLFW_MOUSE_BUTTON_LEFT && (e.mods & RACK_MOD_SHIFT)) {
 			e.consume(this);
 			dragPos = e.pos;
 			currentlyTurningOn = !module->isCellOnByDisplayPos(e.pos.x, e.pos.y);
@@ -887,14 +888,14 @@ struct NoteSeqDisplay : LightWidget {
 		module->setCellOnByDisplayPos(dragPos.x, dragPos.y, currentlyTurningOn);
 	}
 
-	void drawLayer(const DrawArgs &args, int layer) override {
+	void draw(const DrawArgs &args) override {
 		//background
 		nvgFillColor(args.vg, nvgRGB(0, 0, 0));
 		nvgBeginPath(args.vg);
 		nvgRect(args.vg, 0, 0, box.size.x, box.size.y);
 		nvgFill(args.vg);
 
-		if(layer == 1){
+		// if(layer == 1){
 			//highlight white keys
 			int rootNote = module == NULL ? 0 : module->params[NoteSeq::NOTE_KNOB_PARAM].getValue();
 			for(int i=0;i<ROWS;i++){
@@ -916,7 +917,7 @@ struct NoteSeqDisplay : LightWidget {
 				nvgStroke(args.vg);
 			}
 			for(int i=0;i<ROWS+1;i++){
-				// nvgStrokeWidth(args.vg, (i % 4 == 0) ? 2 : 1);
+	// 			nvgStrokeWidth(args.vg, (i % 4 == 0) ? 2 : 1);
 				nvgStrokeWidth(args.vg, 1);
 				nvgBeginPath(args.vg);
 				nvgMoveTo(args.vg, 0, i * HW);
@@ -928,15 +929,14 @@ struct NoteSeqDisplay : LightWidget {
 
 			//cells
 			nvgFillColor(args.vg, nvgRGB(25, 150, 252)); //blue
-			for(int i=0;i<CELLS;i++){
-				if(module->cells[i]){
-					int x = module->xFromI(i);
-					int y = module->yFromI(i);
-					nvgBeginPath(args.vg);
-					nvgRect(args.vg, x * HW, y * HW, HW, HW);
-					nvgFill(args.vg);
-				}
-			}
+			nvgBeginPath(args.vg);
+			nvgAllowMergeSubpaths(args.vg);
+			bool *cell = module->cells;
+			for (int y = 0; y < ROWS; y++)
+				for (int x = 0; x < COLS; x++)
+					if(*(cell++))
+						nvgRect(args.vg, x * HW, y * HW, HW, HW);
+			nvgFill(args.vg);
 
 			nvgStrokeWidth(args.vg, 2);
 
@@ -978,8 +978,8 @@ struct NoteSeqDisplay : LightWidget {
 			nvgBeginPath(args.vg);
 			nvgRect(args.vg, pos * HW, 0, HW, box.size.y);
 			nvgStroke(args.vg);
-		}
-		Widget::drawLayer(args, layer);
+		// }
+		// Widget::drawLayer(args, layer);
 	}
 };
 
@@ -1248,7 +1248,7 @@ void NoteSeqWidget::appendContextMenu(Menu *menu) {
 		qp->getSeconds = [noteSeq](){ return noteSeq->gatePulseLenSec; };
 		qp->setSeconds = [noteSeq](float v){ noteSeq->gatePulseLenSec = v; };
 		qp->defaultSeconds = 0.1f;
-		qp->label = "Gate Length";
+		qp->label = ""; //"Gate Length";
 	}
 	gateSlider->box.size.x = 175.0f;
 	menu->addChild(gateSlider);

@@ -47,7 +47,7 @@ struct WavHead : Module {
 struct WavHeadWidget : ModuleWidget {
 	WavHeadWidget(WavHead *module);
 	void step() override;
-	SvgWidget* widgetToMove[16];
+	SvgWidget* widgetToMove[PORT_MAX_CHANNELS];
 	SvgWidget* snowflakesArr[10];
 	void appendContextMenu(Menu *menu) override;
 };
@@ -61,7 +61,7 @@ void WavHeadWidget::step() {
 		float minY = wavHead->invert ? 250 : 15;
 		float maxY = wavHead->invert ? 15 : 250;
 
-		for(int i=0; i<16; i++){
+		for(int i=0; i<PORT_MAX_CHANNELS; i++){
 			widgetToMove[i]->visible = false;
 		}
 
@@ -100,7 +100,7 @@ WavHeadWidget::WavHeadWidget(WavHead *module) {
 		asset::plugin(pluginInstance, "res/WavHeadPanel.svg")
 	));
 
-	for(int i=0; i<16; i++){
+	for(int i=0; i<PORT_MAX_CHANNELS; i++){
 		widgetToMove[i] = createWidget<WavHeadLogo>(Vec(5, 250));
 		addChild(widgetToMove[i]);
 	}

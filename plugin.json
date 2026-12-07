@@ -1,5 +1,5 @@
 {
-    "slug": "JW-Modules",
+    "slug": "JW-Modules-2",
     "name": "JW-Modules",
     "author": "Jeremy Wentworth",
     "license": "BSD-3-Clause",
@@ -81,7 +81,7 @@
             "name": "Blank Panel (1HP)",
             "manualUrl": "https://github.com/jeremywen/JW-Modules#jw-modules",
             "tags": [
-                "Visual"
+                "Blank"
             ]
         },
         {
@@ -89,7 +89,7 @@
             "name": "Blank Panel (2HP)",
             "manualUrl": "https://github.com/jeremywen/JW-Modules#jw-modules",
             "tags": [
-                "Visual"
+                "Blank"
             ]
         },
         {
@@ -97,7 +97,7 @@
             "name": "Blank Panel (4HP)",
             "manualUrl": "https://github.com/jeremywen/JW-Modules#jw-modules",
             "tags": [
-                "Visual"
+                "Blank"
             ]
         },
         {
@@ -105,7 +105,7 @@
             "name": "Blank Panel (Large)",
             "manualUrl": "https://github.com/jeremywen/JW-Modules#jw-modules",
             "tags": [
-                "Visual"
+                "Blank"
             ]
         },
         {
@@ -113,7 +113,7 @@
             "name": "Blank Panel (Medium)",
             "manualUrl": "https://github.com/jeremywen/JW-Modules#jw-modules",
             "tags": [
-                "Visual"
+                "Blank"
             ]
         },
         {
@@ -121,7 +121,7 @@
             "name": "Blank Panel (Small)",
             "manualUrl": "https://github.com/jeremywen/JW-Modules#jw-modules",
             "tags": [
-                "Visual"
+                "Blank"
             ]
         },
         {
@@ -147,7 +147,7 @@
             "name": "Cool Breeze",
             "manualUrl": "https://github.com/jeremywen/JW-Modules#jw-modules",
             "tags": [
-                "Visual"
+                "Blank"
             ]
         },
         {
@@ -208,7 +208,7 @@
         },
         {
             "slug": "FullScope",
-            "name": "Full Scope",
+            "name": "Full Scope 2",
             "manualUrl": "https://github.com/jeremywen/JW-Modules#jw-modules",
             "tags": [
                 "Visual"
@@ -280,7 +280,7 @@
             "name": "Pete",
             "manualUrl": "https://github.com/jeremywen/JW-Modules#jw-modules",
             "tags": [
-                "Visual"
+                "Blank"
             ]
         },
         {

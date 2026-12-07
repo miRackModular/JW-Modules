@@ -97,7 +97,7 @@ struct TimeDisplay : LightWidget {
 
 	TimeDisplay() {}
 
-	void drawLayer(const DrawArgs &args, int layer) override {
+	void draw(const DrawArgs &args) override {
 		nvgFillColor(args.vg, nvgRGB(0, 0, 0));
 		nvgBeginPath(args.vg);
 		nvgRect(args.vg, 0, 0, box.size.x, box.size.y);
@@ -105,7 +105,7 @@ struct TimeDisplay : LightWidget {
 
 		if(module == NULL) return;
 
-		if(layer == 1){
+		// if(layer == 1){
 			nvgFillColor(args.vg, nvgRGB(25, 150, 252)); //blue
 			nvgFontSize(args.vg, 20);
 			int hours = module->seconds / 3600;
@@ -117,8 +117,8 @@ struct TimeDisplay : LightWidget {
 			nvgText(args.vg, 10, 25, hoursStr.c_str(), NULL);
 			nvgText(args.vg, 10, 50, minutesStr.c_str(), NULL);
 			nvgText(args.vg, 10, 75, secondsStr.c_str(), NULL);
-		}
-		Widget::drawLayer(args, layer);
+		// }
+		// Widget::drawLayer(args, layer);
 	}
 };
 

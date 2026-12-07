@@ -393,7 +393,7 @@ struct CrawlDisplay : LightWidget {
 	}
 
 	void onButton(const event::Button &e) override {
-		if (e.action == GLFW_PRESS && e.button == GLFW_MOUSE_BUTTON_LEFT) {
+		if (e.action == GLFW_PRESS && (e.mods & RACK_MOD_SHIFT)) {
 			lastButtonPos = e.pos;
 			e.consume(this);
 		}
@@ -405,17 +405,17 @@ struct CrawlDisplay : LightWidget {
 		e.consume(this);
 	}
 
-	void drawLayer(const DrawArgs &args, int layer) override {
+	void draw(const DrawArgs &args) override {
 		// Black background always
 		nvgBeginPath(args.vg);
 		nvgRect(args.vg, 0, 0, box.size.x, box.size.y);
 		nvgFillColor(args.vg, nvgRGB(0, 0, 0));
 		nvgFill(args.vg);
 
-		if (layer != 1) {
-			Widget::drawLayer(args, layer);
-			return;
-		}
+		// if (layer != 1) {
+		// 	Widget::drawLayer(args, layer);
+		// 	return;
+		// }
 
 		nvgScissor(args.vg, 0, 0, box.size.x, box.size.y);
 
@@ -429,7 +429,7 @@ struct CrawlDisplay : LightWidget {
 				nvgCircle(args.vg, px, py, 3.f);
 				nvgFill(args.vg);
 			}
-			Widget::drawLayer(args, layer);
+			// Widget::drawLayer(args, layer);
 			return;
 		}
 
@@ -509,7 +509,7 @@ struct CrawlDisplay : LightWidget {
 			nvgStroke(args.vg);
 		}
 
-		Widget::drawLayer(args, layer);
+		// Widget::drawLayer(args, layer);
 	}
 };
 

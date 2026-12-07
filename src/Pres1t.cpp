@@ -161,27 +161,34 @@ struct Pres1t : Module {
 
 struct Pres1tDisplay : LightWidget {
 	Pres1t *module = nullptr;
+	Vec lastPos;
 	Pres1tDisplay(){}
 
 	void onButton(const event::Button &e) override {
-		if (e.action == GLFW_PRESS && e.button == GLFW_MOUSE_BUTTON_LEFT) {
+		if (e.action == GLFW_PRESS && (e.mods & RACK_MOD_SHIFT)) {
+			lastPos = e.pos;
 			e.consume(this);
-			module->setCellOnByDisplayPos(e.pos.x, e.pos.y, true, true);
-		}
-		if (e.action == GLFW_PRESS && e.button == GLFW_MOUSE_BUTTON_RIGHT) {
-			e.consume(this);
-			module->setCellOnByDisplayPos(e.pos.x, e.pos.y, true, false);
 		}
 	}
 
-	void drawLayer(const DrawArgs &args, int layer) override {
+	void onClick(const event::Click &e) override {
+		module->setCellOnByDisplayPos(lastPos.x, lastPos.y, true, true);
+		e.consume(this);
+	}
+
+	void onDoubleClick(const event::DoubleClick &e) override {
+		module->setCellOnByDisplayPos(lastPos.x, lastPos.y, true, false);
+		e.consume(this);
+	}
+
+	void draw(const DrawArgs &args) override {
 		//background
 		nvgFillColor(args.vg, nvgRGB(0, 0, 0));
 		nvgBeginPath(args.vg);
 		nvgRect(args.vg, 0, 0, box.size.x, box.size.y);
 		nvgFill(args.vg);
 
-		if(layer == 1){
+		// if(layer == 1){
 			//grid
 			nvgStrokeColor(args.vg, nvgRGB(60, 70, 73));
 			for(int i=1;i<COLS;i++){
@@ -230,8 +237,8 @@ struct Pres1tDisplay : LightWidget {
 				nvgFill(args.vg);
 			}
 		}
-		}
-		Widget::drawLayer(args, layer);
+		// }
+		// Widget::drawLayer(args, layer);
 	}
 };
 

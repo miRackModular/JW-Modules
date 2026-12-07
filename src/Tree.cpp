@@ -98,16 +98,16 @@ struct TreeDisplay : LightWidget {
 	float theta;
 	TreeDisplay(){}
 
-	void drawLayer(const DrawArgs &args, int layer) override {
-		if(layer == 0){
+	void draw(const DrawArgs &args) override {
+		// if(layer == 0){
 			//background
 			nvgFillColor(args.vg, nvgRGB(0, 0, 0));
 			nvgBeginPath(args.vg);
 			nvgRect(args.vg, 0, 0, box.size.x, box.size.y);
 			nvgFill(args.vg);
-		}
+		// }
 
-		if(layer == 1){
+		// if(layer == 1){
 			nvgScissor(args.vg, RECT_ARGS(box));
 			
 			float v = 2.5;
@@ -159,8 +159,8 @@ struct TreeDisplay : LightWidget {
 			}
 			branch(args, length, reduce, 1, strokeW, hue, jitterAmt);
 			nvgResetScissor(args.vg);
-		}
-		Widget::drawLayer(args, layer);
+		// }
+		// Widget::drawLayer(args, layer);
 	}
 
 	void branch(const DrawArgs &args, float dist, float reduce, int count, int strokeW, float hue, float jitterAmt){

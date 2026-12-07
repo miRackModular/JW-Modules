@@ -69,7 +69,7 @@ struct Grains : Module {
 	std::vector<float> sampleR;
 	int fileSampleRate = 44100;
 	double playPos = 0.0; // fractional position in sample frames
-	std::string statusMsg = "Load WAV from context menu";
+	std::string statusMsg = "Load WAV from module menu";
 	float silenceThreshold = 0.02f;
 	bool embedInPatch = false;
 	bool bufferDirty = false;
@@ -233,7 +233,7 @@ struct Grains : Module {
 		sampleR.clear();
 		samplePath.clear();
 		playPos = 0.0;
-		statusMsg = "Load WAV from context menu";
+		statusMsg = "Load WAV from module menu";
 		for (auto &g : grains) g.active = false;
 		spawnAccum = 0.0;
 	}
@@ -1092,7 +1092,7 @@ bool Grains::saveBufferToWav(const std::string &path) {
 
 // Load any previously-saved audio from the patch storage directory
 void Grains::onAdd(const AddEvent& e) {
-	Module::onAdd(e);
+	// Module::onAdd(e);
 	if (!restoreFromPatchStorageOnAdd) {
 		return;
 	}
@@ -1117,7 +1117,7 @@ void Grains::onAdd(const AddEvent& e) {
 
 // Save current buffer as WAV into the patch storage directory
 void Grains::onSave(const SaveEvent& e) {
-	Module::onSave(e);
+	// Module::onSave(e);
 	if (!sampleL.empty()) {
 		std::string dir = createPatchStorageDirectory();
 		if (!dir.empty()) {
@@ -1241,7 +1241,7 @@ struct GrainsWaveformDisplay : TransparentWidget {
 	void onButton(const event::Button &e) override {
 		if (!module) return;
 		if (e.button == GLFW_MOUSE_BUTTON_LEFT) {
-			if (e.action == GLFW_PRESS) {
+			if (e.action == GLFW_PRESS && (e.mods & RACK_MOD_SHIFT)) {
 				// Store widget's left edge position in scene coordinates
 				dragWidgetLeftX = getAbsoluteOffset(math::Vec(0.f, 0.f)).x;
 				// Set position from click
@@ -1274,7 +1274,7 @@ struct GrainsWaveformDisplay : TransparentWidget {
 		float zoom = APP->scene->rackScroll->getZoom();
 		
 		// Current mouse position in scene coordinates
-		float mouseSceneX = APP->scene->mousePos.x;
+		float mouseSceneX = APP->scene->getMousePos().x;
 		
 		// Convert to local widget coordinates, accounting for zoom
 		float currentLocalX = (mouseSceneX - dragWidgetLeftX) / zoom;
@@ -1297,24 +1297,24 @@ struct GrainsWaveformDisplay : TransparentWidget {
 		module->playPos = newPlayPos;
 		e.consume(this);
 	}
-	void onPathDrop(const event::PathDrop &e) override {
-		if (!module || e.paths.empty()) return;
+	// void onPathDrop(const event::PathDrop &e) override {
+	// 	if (!module || e.paths.empty()) return;
 		
-		// Find the first WAV file in the dropped files
-		for (const auto &filePath : e.paths) {
-			std::string path = filePath;
-			// Check if file ends with .wav (case-insensitive)
-			if (path.length() >= 4) {
-				std::string ext = path.substr(path.length() - 4);
-				std::transform(ext.begin(), ext.end(), ext.begin(), ::tolower);
-				if (ext == ".wav") {
-					module->loadSampleFromPath(path);
-					e.consume(this);
-					return;
-				}
-			}
-		}
-	}
+	// 	// Find the first WAV file in the dropped files
+	// 	for (const auto &filePath : e.paths) {
+	// 		std::string path = filePath;
+	// 		// Check if file ends with .wav (case-insensitive)
+	// 		if (path.length() >= 4) {
+	// 			std::string ext = path.substr(path.length() - 4);
+	// 			std::transform(ext.begin(), ext.end(), ext.begin(), ::tolower);
+	// 			if (ext == ".wav") {
+	// 				module->loadSampleFromPath(path);
+	// 				e.consume(this);
+	// 				return;
+	// 			}
+	// 		}
+	// 	}
+	// }
 	void draw(const DrawArgs &args) override {
 		NVGcontext *vg = args.vg;
 		const float w = box.size.x;
@@ -1642,7 +1642,7 @@ void GrainsWidget::appendContextMenu(Menu *menu) {
 			float value = std::strtof(s.c_str(), &end);
 			if (end != s.c_str() && *end == '\0') {
 				setValue(value);
-			}
+		 }
 		}
 	};
 	struct SilenceThresholdSlider : ui::Slider {

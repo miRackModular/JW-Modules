@@ -16,7 +16,7 @@ struct JWModuleResizeHandle : OpaqueWidget {
 		if (e.button != GLFW_MOUSE_BUTTON_LEFT)
 			return;
 
-		dragPos = APP->scene->mousePos;
+		dragPos = APP->scene->getMousePos();
 		ModuleWidget *mw = getAncestorOfType<ModuleWidget>();
 		assert(mw);
 		originalBox = mw->box;
@@ -26,7 +26,7 @@ struct JWModuleResizeHandle : OpaqueWidget {
 		ModuleWidget *mw = getAncestorOfType<ModuleWidget>();
 		assert(mw);
 
-		Vec newDragPos = APP->scene->mousePos;
+		Vec newDragPos = APP->scene->getMousePos();
 		float deltaX = newDragPos.x - dragPos.x;
 
 		Rect newBox = originalBox;
@@ -45,9 +45,10 @@ struct JWModuleResizeHandle : OpaqueWidget {
 		}
 
 		// Set box and test whether it's valid
-		mw->box = newBox;
-		if (!APP->scene->rack->requestModulePos(mw, newBox.pos)) {
-			mw->box = oldBox;
-		}
+		APP->scene->rack->requestModuleBox(mw, newBox);
+		// mw->box = newBox;
+		// if (!APP->scene->rack->requestModulePos(mw, newBox.pos)) {
+		// 	mw->box = oldBox;
+		// }
 	}
 };
