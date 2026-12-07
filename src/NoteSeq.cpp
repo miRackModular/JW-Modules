@@ -887,14 +887,14 @@ struct NoteSeqDisplay : LightWidget {
 		module->setCellOnByDisplayPos(dragPos.x, dragPos.y, currentlyTurningOn);
 	}
 
-	void drawLayer(const DrawArgs &args, int layer) override {
+	void draw(const DrawArgs &args) override {
 		//background
 		nvgFillColor(args.vg, nvgRGB(0, 0, 0));
 		nvgBeginPath(args.vg);
 		nvgRect(args.vg, 0, 0, box.size.x, box.size.y);
 		nvgFill(args.vg);
 
-		if(layer == 1){
+		// if(layer == 1){
 			//highlight white keys
 			int rootNote = module == NULL ? 0 : module->params[NoteSeq::NOTE_KNOB_PARAM].getValue();
 			for(int i=0;i<ROWS;i++){
@@ -916,7 +916,7 @@ struct NoteSeqDisplay : LightWidget {
 				nvgStroke(args.vg);
 			}
 			for(int i=0;i<ROWS+1;i++){
-				// nvgStrokeWidth(args.vg, (i % 4 == 0) ? 2 : 1);
+	// 			nvgStrokeWidth(args.vg, (i % 4 == 0) ? 2 : 1);
 				nvgStrokeWidth(args.vg, 1);
 				nvgBeginPath(args.vg);
 				nvgMoveTo(args.vg, 0, i * HW);
@@ -978,8 +978,8 @@ struct NoteSeqDisplay : LightWidget {
 			nvgBeginPath(args.vg);
 			nvgRect(args.vg, pos * HW, 0, HW, box.size.y);
 			nvgStroke(args.vg);
-		}
-		Widget::drawLayer(args, layer);
+		// }
+		// Widget::drawLayer(args, layer);
 	}
 };
 
@@ -1248,7 +1248,7 @@ void NoteSeqWidget::appendContextMenu(Menu *menu) {
 		qp->getSeconds = [noteSeq](){ return noteSeq->gatePulseLenSec; };
 		qp->setSeconds = [noteSeq](float v){ noteSeq->gatePulseLenSec = v; };
 		qp->defaultSeconds = 0.1f;
-		qp->label = "Gate Length";
+		qp->label = ""; //"Gate Length";
 	}
 	gateSlider->box.size.x = 175.0f;
 	menu->addChild(gateSlider);

@@ -30,7 +30,7 @@ struct MinMax : Module {
 	bool lissajous = false;
 	dsp::SchmittTrigger resetTrigger;
 
-	MinMax() : Module() {
+	MinMax() {
 		config(NUM_PARAMS, NUM_INPUTS, NUM_OUTPUTS);
 		configParam(TIME_PARAM, -6.0, -16.0, -14.0, "Time");
 		configInput(X_INPUT, "X");
@@ -138,10 +138,10 @@ struct MinMaxDisplay : LightWidget {
 		nvgText(args.vg, pos.x + 25, pos.y + 78, text, NULL);
 	}
 
-	void drawLayer(const DrawArgs &args, int layer) override {
+	void draw(const DrawArgs &args) override {
 		if(module == NULL) return;
 
-		if(layer == 1){
+		// if(layer == 1){
 
 			// Calculate and draw stats
 			if (++frame >= 4) {
@@ -150,8 +150,8 @@ struct MinMaxDisplay : LightWidget {
 				statsY.calculate(module->bufferY);
 			}
 			drawStats(args, Vec(0, 20), "X", &statsX);
-		}
-		Widget::drawLayer(args, layer);
+		// }
+		// Widget::drawLayer(args, layer);
 	}
 };
 

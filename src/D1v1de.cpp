@@ -131,15 +131,15 @@ struct D1v1deDisplay : LightWidget {
 	D1v1de *module = nullptr;
 	D1v1deDisplay(){}
 
-	void drawLayer(const DrawArgs &args, int layer) override {
-		nvgGlobalTint(args.vg, color::WHITE);
+	void draw(const DrawArgs &args) override {
+		// nvgGlobalTint(args.vg, color::WHITE);
 		//background
 		nvgFillColor(args.vg, nvgRGB(0, 0, 0));
 		nvgBeginPath(args.vg);
 		nvgRect(args.vg, 0, 0, box.size.x, box.size.y);
 		nvgFill(args.vg);
 
-		if(layer == 1){
+		// if(layer == 1){
 			int divInt = module ? module->getDivInt() : 4;
 			float rowHeight = box.size.y / divInt;
 
@@ -180,8 +180,8 @@ struct D1v1deDisplay : LightWidget {
 				nvgRect(args.vg, 0.0f, topY, box.size.x, rowHeight);
 				nvgFill(args.vg);
 			}
-		}
-		Widget::drawLayer(args, layer);
+		// }
+		// Widget::drawLayer(args, layer);
 	}
 };
 
@@ -300,7 +300,7 @@ void D1v1deWidget::appendContextMenu(Menu *menu) {
 		qp->getSeconds = [d1v](){ return d1v->gatePulseLenSec; };
 		qp->setSeconds = [d1v](float v){ d1v->gatePulseLenSec = v; };
 		qp->defaultSeconds = 0.005f;
-		qp->label = "Gate Length";
+		qp->label = ""; //"Gate Length";
 	}
 	gateSlider->box.size.x = 175.0f;
 	menu->addChild(gateSlider);

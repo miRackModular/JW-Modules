@@ -183,7 +183,7 @@ struct Arrange : Module {
 				json_t *rowNameJ = json_array_get(rowNamesJ, i);
 				if (rowNameJ) {
 					rowNames[i] = json_string_value(rowNameJ);
-					getOutputInfo(Arrange::MAIN_OUTPUT + i)->description = rowNames[i];
+					// getOutputInfo(Arrange::MAIN_OUTPUT + i)->description = rowNames[i];
 					dirtyNames[i] = true;
 				}
 			}
@@ -478,14 +478,14 @@ struct ArrangeDisplay : LightWidget {
 		module->setCellOnByDisplayPos(dragPos.x, dragPos.y, currentlyTurningOn);
 	}
 
-	void drawLayer(const DrawArgs &args, int layer) override {
+	void draw(const DrawArgs &args) override {
 		//background
 		nvgFillColor(args.vg, nvgRGB(0, 0, 0));
 		nvgBeginPath(args.vg);
 		nvgRect(args.vg, 0, 0, box.size.x, box.size.y);
 		nvgFill(args.vg);
 
-		if(layer == 1){
+		// if(layer == 1){
 
 			//grid
 			nvgStrokeColor(args.vg, nvgRGB(60, 70, 73));
@@ -542,8 +542,8 @@ struct ArrangeDisplay : LightWidget {
 			nvgBeginPath(args.vg);
 			nvgRect(args.vg, pos * CELLW, 0, CELLW, box.size.y);
 			nvgStroke(args.vg);
-		}
-		Widget::drawLayer(args, layer);
+		// }
+		// Widget::drawLayer(args, layer);
 	}
 };
 
@@ -578,7 +578,7 @@ struct RowTextField : LedDisplayTextField {
 	void onChange(const ChangeEvent& e) override {
 		if (module) {
 			module->rowNames[i].assign(getText());
-			module->getOutputInfo(Arrange::MAIN_OUTPUT + i)->description = getText();
+			// module->getOutputInfo(Arrange::MAIN_OUTPUT + i)->description = getText();
         }
 	}
 };

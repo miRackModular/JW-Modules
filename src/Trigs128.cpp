@@ -1273,7 +1273,7 @@ struct Trigs128Display : LightWidget {
 	bool dragging = false;
 	bool shiftPainting = false;
 	bool shiftPaintState = false;
-	std::chrono::steady_clock::time_point lastClickTime = std::chrono::steady_clock::time_point::min();
+	// std::chrono::steady_clock::time_point lastClickTime = std::chrono::steady_clock::time_point::min();
 	int lastClickX = -1;
 	int lastClickY = -1;
 
@@ -1293,7 +1293,7 @@ struct Trigs128Display : LightWidget {
 				shiftPaintState = !c.active;
 				module->setCellActive(x, y, shiftPaintState);
 				module->selectCell(x, y, false);
-				lastClickTime = std::chrono::steady_clock::time_point::min();
+				// lastClickTime = std::chrono::steady_clock::time_point::min();
 				lastClickX = -1;
 				lastClickY = -1;
 				return;
@@ -1301,16 +1301,21 @@ struct Trigs128Display : LightWidget {
 
 			shiftPainting = false;
 
-			auto now = std::chrono::steady_clock::now();
-			double dt = std::chrono::duration<double>(now - lastClickTime).count();
-			bool isDoubleClick = (x == lastClickX && y == lastClickY && dt <= 0.3);
+			// bool isDoubleClick = (x == lastClickX && y == lastClickY && dt <= 0.3);
+			// auto now = std::chrono::steady_clock::now();
+			// double dt = std::chrono::duration<double>(now - lastClickTime).count();
 			// Single click selects cell only; double click toggles active state.
-			module->selectCell(x, y, isDoubleClick);
+			module->selectCell(x, y, false);
 
-			lastClickTime = now;
+			// lastClickTime = now;
 			lastClickX = x;
 			lastClickY = y;
 		}
+	}
+
+	void onDoubleClick(const event::DoubleClick &e) override {
+		if (lastClickX != -1 && lastClickY != -1)
+			module->selectCell(lastClickX, lastClickY, true);
 	}
 
 	void onDragMove(const event::DragMove &e) override {
@@ -1330,13 +1335,13 @@ struct Trigs128Display : LightWidget {
 		LightWidget::onDragEnd(e);
 	}
 
-	void drawLayer(const DrawArgs &args, int layer) override {
+	void draw(const DrawArgs &args) override {
 		nvgFillColor(args.vg, nvgRGB(0, 0, 0));
 		nvgBeginPath(args.vg);
 		nvgRect(args.vg, 0, 0, box.size.x, box.size.y);
 		nvgFill(args.vg);
 
-		if (layer == 1 && module) {
+		// if (layer == 1 && module) {
 			float cw = box.size.x / GRID_COLS;
 			float ch = box.size.y / GRID_ROWS;
 			NVGcolor trackColors[4] = {
@@ -1426,9 +1431,9 @@ struct Trigs128Display : LightWidget {
 			nvgBeginPath(args.vg);
 			nvgRect(args.vg, module->selectedX * cw - 2, module->selectedY * ch - 2, cw + 3, ch + 3);
 			nvgStroke(args.vg);
-		}
+		// }
 
-		Widget::drawLayer(args, layer);
+		// Widget::drawLayer(args, layer);
 	}
 };
 
@@ -1954,7 +1959,7 @@ struct Trigs128Widget : ModuleWidget {
 			qp->getSeconds = [module](){ return module->gatePulseLenSec; };
 			qp->setSeconds = [module](float v){ module->gatePulseLenSec = v; };
 			qp->defaultSeconds = 0.005f;
-			qp->label = "Gate Length";
+			qp->label = ""; //"Gate Length";
 		}
 		gateSlider->box.size.x = 175.f;
 		menu->addChild(gateSlider);

@@ -43,7 +43,7 @@ struct FullScope : Module {
 	float lights[4] = {};
 	dsp::SchmittTrigger resetTrigger;
 
-	FullScope() : Module() {
+	FullScope() {
 		config(NUM_PARAMS, NUM_INPUTS, NUM_OUTPUTS);
 		configParam(X_POS_PARAM, -10.0, 10.0, 0.0, "X Offset");
 		configParam(Y_POS_PARAM, -10.0, 10.0, 0.0, "Y Offset");
@@ -215,10 +215,10 @@ struct FullScopeDisplay : LightWidget {
 		nvgRestore(args.vg);
 	}
 
-	void drawLayer(const DrawArgs &args, int layer) override {
+	void draw(const DrawArgs &args) override {
 		if(module == NULL) return;
 
-		if(layer == 1){
+		// if(layer == 1){
 
 
 			float gainX = powf(2.0, roundf(module->params[FullScope::X_SCALE_PARAM].getValue()));
@@ -271,8 +271,8 @@ struct FullScopeDisplay : LightWidget {
 				statsX.calculate(module->bufferX);
 				statsY.calculate(module->bufferY);
 			}
-		}
-		Widget::drawLayer(args, layer);
+		// }
+		// Widget::drawLayer(args, layer);
 	}
 };
 

@@ -262,7 +262,7 @@ void SimpleClockWidget::appendContextMenu(Menu *menu) {
 			qp->getSeconds = [sClock](){ return sClock->gatePulseLenSec; };
 			qp->setSeconds = [sClock](float v){ sClock->gatePulseLenSec = v; };
 			qp->defaultSeconds = 0.1f;
-			qp->label = "Gate Length";
+			qp->label = ""; //"Gate Length";
 		}
 		gateSlider->box.size.x = 175.0f;
 		menu->addChild(gateSlider);

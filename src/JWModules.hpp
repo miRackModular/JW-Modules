@@ -88,7 +88,7 @@ struct BGPanel : Widget {
 	void draw(const DrawArgs &args) override {
 		nvgBeginPath(args.vg);
 		nvgRect(args.vg, 0.0, 0.0, box.size.x, box.size.y);
-		nvgFillColor(args.vg, settings::preferDarkPanels ? darkColor : color);
+		nvgFillColor(args.vg, color);
 		nvgFill(args.vg);
 		Widget::draw(args);
 	}
@@ -231,7 +231,7 @@ struct JwPlayModeQuantity : ParamQuantity {
 struct NoteSnapParamQuantity : ParamQuantity {
 	bool *snapToNotes = nullptr;
 	float snapStep = 1.f / 12.f;
-	float unsnapped = 0.f;
+	// float unsnapped = 0.f;
 	// When set, display is in semitones and snapping is to whole semitones (depends on module state like Range).
 	std::function<float()> semitonesPerUnit;
 
@@ -251,46 +251,46 @@ struct NoteSnapParamQuantity : ParamQuantity {
 			return;
 		}
 		float step = getSnapStep();
-		float current = ParamQuantity::getValue();
-		// Knob drags send small deltas from the current value, so accumulate them before rounding.
-		if (std::fabs(unsnapped - current) > step) {
-			unsnapped = current;
-		}
-		unsnapped = clampfjw(unsnapped + value - current, getMinValue(), getMaxValue());
-		ParamQuantity::setValue(std::round(unsnapped / step) * step);
+		// float current = ParamQuantity::getValue();
+		// // Knob drags send small deltas from the current value, so accumulate them before rounding.
+		// if (std::fabs(unsnapped - current) > step) {
+		// 	unsnapped = current;
+		// }
+		// unsnapped = clampfjw(unsnapped + value - current, getMinValue(), getMaxValue());
+		ParamQuantity::setValue(std::round(value / step) * step);
 	}
 
-	float getDisplayValue() override {
-		if (!semitonesPerUnit) {
-			return ParamQuantity::getDisplayValue();
-		}
-		return getValue() * semitonesPerUnit();
-	}
+	// float getDisplayValue() override {
+	// 	if (!semitonesPerUnit) {
+	// 		return ParamQuantity::getDisplayValue();
+	// 	}
+	// 	return getValue() * semitonesPerUnit();
+	// }
 
-	void setDisplayValue(float displayValue) override {
-		if (!semitonesPerUnit) {
-			ParamQuantity::setDisplayValue(displayValue);
-			return;
-		}
-		float k = semitonesPerUnit();
-		if (k > 0.f) {
-			setValue(displayValue / k);
-		}
-	}
+	// void setDisplayValue(float displayValue) override {
+	// 	if (!semitonesPerUnit) {
+	// 		ParamQuantity::setDisplayValue(displayValue);
+	// 		return;
+	// 	}
+	// 	float k = semitonesPerUnit();
+	// 	if (k > 0.f) {
+	// 		setValue(displayValue / k);
+	// 	}
+	// }
 
 	// When set, the tooltip also shows the note name of the module's output voltage for this value.
 	std::function<float(float)> toOutputVolts;
-	std::string getString() override {
-		if (!toOutputVolts) {
-			return ParamQuantity::getString();
-		}
-		std::string s = getDisplayValueString() + getUnit();
-		static const char *names[12] = {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"};
-		int semis = static_cast<int>(std::round(toOutputVolts(getValue()) * 12.f));
-		int note = ((semis % 12) + 12) % 12;
-		int octave = static_cast<int>(std::floor(semis / 12.f)) + 4;
-		return s + " (" + names[note] + std::to_string(octave) + ")";
-	}
+	// std::string getString() override {
+	// 	if (!toOutputVolts) {
+	// 		return ParamQuantity::getString();
+	// 	}
+	// 	std::string s = getDisplayValueString() + getUnit();
+	// 	static const char *names[12] = {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"};
+	// 	int semis = static_cast<int>(std::round(toOutputVolts(getValue()) * 12.f));
+	// 	int note = ((semis % 12) + 12) % 12;
+	// 	int octave = static_cast<int>(std::floor(semis / 12.f)) + 4;
+	// 	return s + " (" + names[note] + std::to_string(octave) + ")";
+	// }
 };
 
 struct JwPlayModeKnob : JwSmallSnapKnob {

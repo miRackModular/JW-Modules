@@ -747,7 +747,7 @@ void GridSeqWidget::appendContextMenu(Menu *menu) {
 		qp->getSeconds = [gridSeq](){ return gridSeq->gatePulseLenSec; };
 		qp->setSeconds = [gridSeq](float v){ gridSeq->gatePulseLenSec = v; };
 		qp->defaultSeconds = 0.005f;
-		qp->label = "Gate Length";
+		qp->label = ""; //"Gate Length";
 	}
 	gateSlider->box.size.x = 175.0f;
 	menu->addChild(gateSlider);

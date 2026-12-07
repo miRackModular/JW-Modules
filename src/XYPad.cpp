@@ -648,14 +648,14 @@ struct XYPadDisplay : LightWidget {
 		}
 	}
 
-	void drawLayer(const DrawArgs &args, int layer) override {
+	void draw(const DrawArgs &args) override {
 		//background
 		nvgFillColor(args.vg, nvgRGB(0, 0, 0));
 		nvgBeginPath(args.vg);
 		nvgRect(args.vg, 0, 0, box.size.x, box.size.y);
 		nvgFill(args.vg);
 
-		if(layer == 1){
+		// if(layer == 1){
 			if(module == NULL) {
 				// Draw a random preview using cached points
 				if (!previewInit) initRandomPreview();
@@ -721,7 +721,7 @@ struct XYPadDisplay : LightWidget {
 				nvgCircle(args.vg, ballX, ballY, previewBallRadius);
 				nvgFill(args.vg);
 				nvgStroke(args.vg);
-				Widget::drawLayer(args, layer);
+				Widget::draw(args);
 				return;
 			}
 				
@@ -798,8 +798,8 @@ struct XYPadDisplay : LightWidget {
 			nvgCircle(args.vg, ballX, ballY, module->ballRadius);
 			if(module->params[XYPad::GATE_PARAM].getValue())nvgFill(args.vg);
 			nvgStroke(args.vg);
-		}
-		Widget::drawLayer(args, layer);
+		// }
+		// Widget::drawLayer(args, layer);
 	}
 };
 

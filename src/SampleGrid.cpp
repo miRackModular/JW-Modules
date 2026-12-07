@@ -184,12 +184,12 @@ struct SampleGrid : Module {
 	static bool writeMonoWav(const std::string &, const std::vector<float> &, int) { return false; }
 
 	void onAdd(const AddEvent& e) override {
-		Module::onAdd(e);
+		// Module::onAdd(e);
 		loadedFromPatchStorage = false;
 	}
 
 	void onSave(const SaveEvent& e) override {
-		Module::onSave(e);
+		// Module::onSave(e);
 	}
 
 	bool collectWavsInDir(const std::string &, std::vector<std::string> &) {
@@ -295,7 +295,7 @@ struct SampleGrid : Module {
 	}
 
 	void onAdd(const AddEvent& e) override {
-		Module::onAdd(e);
+		// Module::onAdd(e);
 		loadedFromPatchStorage = false;
 		std::string dir = getPatchStorageDirectory();
 		if (!dir.empty()) {
@@ -311,7 +311,7 @@ struct SampleGrid : Module {
 	}
 
 	void onSave(const SaveEvent& e) override {
-		Module::onSave(e);
+		// Module::onSave(e);
 		std::string dir = createPatchStorageDirectory();
 		if (dir.empty()) return;
 		for (int i = 0; i < 16; ++i) {
@@ -1103,7 +1103,7 @@ struct SampleGrid : Module {
 
 	void onReset(const ResetEvent& e) override {
 		// Reset the module.
-		Module::onReset(e);
+		// Module::onReset(e);
 
 		// Reset gate states
 		for (int i = 0; i < 16; i++) {
@@ -1784,24 +1784,24 @@ SampleGridWidget::SampleGridWidget(SampleGrid *module) {
 						}
 						nvgStroke(vg);
 					}
-					void onPathDrop(const event::PathDrop &e) override {
-						if (!module || e.paths.empty()) return;
+					// void onPathDrop(const event::PathDrop &e) override {
+					// 	if (!module || e.paths.empty()) return;
 						
-						// Find the first WAV file in the dropped files
-						for (const auto &filePath : e.paths) {
-							std::string path = filePath;
-							// Check if file ends with .wav (case-insensitive)
-							if (path.length() >= 4) {
-								std::string ext = path.substr(path.length() - 4);
-								std::transform(ext.begin(), ext.end(), ext.begin(), ::tolower);
-								if (ext == ".wav") {
-									replaceSampleHandler(module, cell, strdup(path.c_str()));
-									e.consume(this);
-									return;
-								}
-							}
-						}
-					}
+					// 	// Find the first WAV file in the dropped files
+					// 	for (const auto &filePath : e.paths) {
+					// 		std::string path = filePath;
+					// 		// Check if file ends with .wav (case-insensitive)
+					// 		if (path.length() >= 4) {
+					// 			std::string ext = path.substr(path.length() - 4);
+					// 			std::transform(ext.begin(), ext.end(), ext.begin(), ::tolower);
+					// 			if (ext == ".wav") {
+					// 				replaceSampleHandler(module, cell, strdup(path.c_str()));
+					// 				e.consume(this);
+					// 				return;
+					// 			}
+					// 		}
+					// 	}
+					// }
 				};
 				CellWaveform *wf = new CellWaveform(module, idx);
 				wf->box.pos = Vec(knobX-2, knobY);

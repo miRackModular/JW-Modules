@@ -174,14 +174,14 @@ struct Pres1tDisplay : LightWidget {
 		}
 	}
 
-	void drawLayer(const DrawArgs &args, int layer) override {
+	void draw(const DrawArgs &args) override {
 		//background
 		nvgFillColor(args.vg, nvgRGB(0, 0, 0));
 		nvgBeginPath(args.vg);
 		nvgRect(args.vg, 0, 0, box.size.x, box.size.y);
 		nvgFill(args.vg);
 
-		if(layer == 1){
+		// if(layer == 1){
 			//grid
 			nvgStrokeColor(args.vg, nvgRGB(60, 70, 73));
 			for(int i=1;i<COLS;i++){
@@ -230,8 +230,8 @@ struct Pres1tDisplay : LightWidget {
 				nvgFill(args.vg);
 			}
 		}
-		}
-		Widget::drawLayer(args, layer);
+		// }
+		// Widget::drawLayer(args, layer);
 	}
 };
 

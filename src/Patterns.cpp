@@ -322,14 +322,14 @@ struct PatternsDisplay : LightWidget {
 		module->setCellOnByDisplayPos(dragPos.x, dragPos.y, currentlyTurningOn);
 	}
 
-	void drawLayer(const DrawArgs &args, int layer) override {
+	void draw(const DrawArgs &args) override {
 		//background
 		nvgFillColor(args.vg, nvgRGB(0, 0, 0));
 		nvgBeginPath(args.vg);
 		nvgRect(args.vg, 0, 0, box.size.x, box.size.y);
 		nvgFill(args.vg);
 
-		if(layer == 1){
+		// if(layer == 1){
 			//grid
 			nvgStrokeColor(args.vg, nvgRGB(60, 70, 73)); //gray
 			for(int i=1;i<P_COLS;i++){
@@ -365,9 +365,9 @@ struct PatternsDisplay : LightWidget {
 				}
 			}
 
-			nvgStrokeWidth(args.vg, 2);
-		}
-		Widget::drawLayer(args, layer);
+			// nvgStrokeWidth(args.vg, 2);
+		// }
+		// Widget::drawLayer(args, layer);
 
 	}
 };

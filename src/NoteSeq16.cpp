@@ -780,9 +780,9 @@ struct NoteSeq16Display : LightWidget {
 		e.consume(this);
 	}
 
-	void drawLayer(const DrawArgs &args, int layer) override {
+	void draw(const DrawArgs &args) override {
 		// Clip to viewport
-		nvgSave(args.vg);
+		// nvgSave(args.vg);
 		nvgScissor(args.vg, 0, 0, box.size.x, box.size.y);
 
 		// background
@@ -791,7 +791,7 @@ struct NoteSeq16Display : LightWidget {
 		nvgRect(args.vg, 0, 0, box.size.x, box.size.y);
 		nvgFill(args.vg);
 
-		if(layer == 1){
+		// if(layer == 1){
 			//highlight white keys
 			int rootNote = module == NULL ? 0 : module->params[NoteSeq16::NOTE_KNOB_PARAM].getValue();
 			for(int i=0;i<ROWS;i++){
@@ -916,10 +916,10 @@ struct NoteSeq16Display : LightWidget {
 			NVGcolor thumbColor = nvgRGB(255, 255, 255);
 			nvgFillColor(args.vg, thumbColor);
 			nvgFill(args.vg);
-		}
-		Widget::drawLayer(args, layer);
+		// }
+		// Widget::drawLayer(args, layer);
 		nvgResetScissor(args.vg);
-		nvgRestore(args.vg);
+		// nvgRestore(args.vg);
 	}
 };
 
@@ -1239,7 +1239,7 @@ void NoteSeq16Widget::appendContextMenu(Menu *menu) {
 		qp->getSeconds = [noteSeq16](){ return noteSeq16->gatePulseLenSec; };
 		qp->setSeconds = [noteSeq16](float v){ noteSeq16->gatePulseLenSec = v; };
 		qp->defaultSeconds = 0.1f;
-		qp->label = "Gate Length";
+		qp->label = ""; //"Gate Length";
 	}
 	gateSlider->box.size.x = 175.0f;
 	menu->addChild(gateSlider);

@@ -487,14 +487,14 @@ struct TrigsDisplay : LightWidget {
 		module->setCellOnByDisplayPos(dragPos.x, dragPos.y, currentlyTurningOn);
 	}
 
-	void drawLayer(const DrawArgs &args, int layer) override {
+	void draw(const DrawArgs &args) override {
 		//background
 		nvgFillColor(args.vg, nvgRGB(0, 0, 0));
 		nvgBeginPath(args.vg);
 		nvgRect(args.vg, 0, 0, box.size.x, box.size.y);
 		nvgFill(args.vg);
 
-		if(layer == 1){
+		// if(layer == 1){
 			//grid
 			nvgStrokeColor(args.vg, nvgRGB(60, 70, 73));
 			for(int i=1;i<COLS;i++){
@@ -556,8 +556,8 @@ struct TrigsDisplay : LightWidget {
 				nvgRect(args.vg, posX * HW, posY * HW, HW, HW);
 				nvgStroke(args.vg);
 			}
-		}
-		Widget::drawLayer(args, layer);
+		// }
+		// Widget::drawLayer(args, layer);
 	}
 };
 
@@ -692,7 +692,7 @@ void TrigsWidget::appendContextMenu(Menu *menu) {
 			qp->getSeconds = [trigs](){ return trigs->gatePulseLenSec; };
 			qp->setSeconds = [trigs](float v){ trigs->gatePulseLenSec = v; };
 			qp->defaultSeconds = 0.1f;
-			qp->label = "Gate Length";
+			qp->label = ""; //"Gate Length";
 		}
 		gateSlider->box.size.x = 175.0f;
 		menu->addChild(gateSlider);

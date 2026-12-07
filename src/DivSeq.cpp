@@ -523,7 +523,7 @@ void DivSeqWidget::appendContextMenu(Menu *menu) {
 		qp->getSeconds = [divSeq](){ return divSeq->gatePulseLenSec; };
 		qp->setSeconds = [divSeq](float v){ divSeq->gatePulseLenSec = v; };
 		qp->defaultSeconds = 0.005f;
-		qp->label = "Gate Length";
+		qp->label = ""; //"Gate Length";
 	}
 	gateSlider->box.size.x = 175.0f;
 	menu->addChild(gateSlider);

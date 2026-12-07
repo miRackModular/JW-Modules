@@ -292,12 +292,12 @@ void Str1kerWidget::step() {
 				//update knobs
 				knobs[i]->getParamQuantity()->setValue(str1ker->params[Str1ker::CLOCK_100s_INPUT + i].getValue());
 				// knobs[i]->dirty = true;//TODO FIX?
-				knobs[i]->step();
+				//knobs[i]->step();
 			} else if(str1ker->inputs[Str1ker::CLOCK_100s_INPUT + i].isConnected()){
 				//move the knob based on input val
 				knobs[i]->getParamQuantity()->setValue(str1ker->getKnobValForInput(Str1ker::CLOCK_100s_INPUT + i));
 				// knobs[i]->dirty = true;//TODO FIX?
-				knobs[i]->step();
+				//knobs[i]->step();
 			}
 		}
 		str1ker->updateTotalBpm();
@@ -473,7 +473,7 @@ void Str1kerWidget::appendContextMenu(Menu *menu) {
 			qp->getSeconds = [str1](){ return str1->gatePulseLenSec; };
 			qp->setSeconds = [str1](float v){ str1->gatePulseLenSec = v; };
 			qp->defaultSeconds = 0.1f;
-			qp->label = "Gate Length";
+			qp->label = ""; //"Gate Length";
 		}
 		gateSlider->box.size.x = 175.0f;
 		menu->addChild(gateSlider);
