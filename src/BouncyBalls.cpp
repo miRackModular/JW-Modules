@@ -371,9 +371,17 @@ struct BouncyBallDisplay : LightWidget {
 
 	void onButton(const event::Button &e) override {
 		Widget::onButton(e);
-		if (e.action == GLFW_PRESS && e.button == GLFW_MOUSE_BUTTON_LEFT) {
+		if (e.button == GLFW_MOUSE_BUTTON_LEFT) {
+			e.consume(this);
 			if(module){
-				module->paddle.locked = !module->paddle.locked;
+				module->paddle.locked = !(e.action && (e.mods & RACK_MOD_SHIFT));
+
+				if(!module->paddle.locked && !module->inputs[BouncyBalls::PAD_POS_X_INPUT].isConnected()){
+					module->paddle.box.pos.x = -50 + clampfjw(e.pos.x, 50, box.size.x - 50);
+				}
+				if(!module->paddle.locked && !module->inputs[BouncyBalls::PAD_POS_Y_INPUT].isConnected()){
+					module->paddle.box.pos.y = clampfjw(e.pos.y, 0, box.size.y - 10);
+				}				
 			}
 		}
 	}

@@ -622,8 +622,8 @@ struct XYPadDisplay : LightWidget {
 	}
 
 	void onButton(const event::Button &e) override {
-		if (e.button == GLFW_MOUSE_BUTTON_LEFT) {
-			if(e.action == GLFW_PRESS){
+		if (e.button == GLFW_MOUSE_BUTTON_LEFT)  {
+			if(e.action == GLFW_PRESS && (e.mods & RACK_MOD_SHIFT)){
 				e.consume(this);
 				dragPos = e.pos;
 				module->setMouseDown(e.pos, true);

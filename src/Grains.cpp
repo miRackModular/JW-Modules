@@ -1241,7 +1241,7 @@ struct GrainsWaveformDisplay : TransparentWidget {
 	void onButton(const event::Button &e) override {
 		if (!module) return;
 		if (e.button == GLFW_MOUSE_BUTTON_LEFT) {
-			if (e.action == GLFW_PRESS) {
+			if (e.action == GLFW_PRESS && (e.mods & RACK_MOD_SHIFT)) {
 				// Store widget's left edge position in scene coordinates
 				dragWidgetLeftX = getAbsoluteOffset(math::Vec(0.f, 0.f)).x;
 				// Set position from click

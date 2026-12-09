@@ -710,7 +710,7 @@ struct NoteSeq16Display : LightWidget {
 	NoteSeq16Display(){}
 
 	void onButton(const event::Button &e) override {
-		if (e.action == GLFW_PRESS && e.button == GLFW_MOUSE_BUTTON_LEFT) {
+		if (e.action == GLFW_PRESS && e.button == GLFW_MOUSE_BUTTON_LEFT && (e.mods & RACK_MOD_SHIFT)) {
 			e.consume(this);
 			dragPos = e.pos;
 			// Check if clicking on scrollbar area

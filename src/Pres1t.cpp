@@ -164,11 +164,11 @@ struct Pres1tDisplay : LightWidget {
 	Pres1tDisplay(){}
 
 	void onButton(const event::Button &e) override {
-		if (e.action == GLFW_PRESS && e.button == GLFW_MOUSE_BUTTON_LEFT) {
+		if (e.action == GLFW_PRESS && e.button == GLFW_MOUSE_BUTTON_LEFT && !(e.mods & RACK_MOD_SHIFT)) {
 			e.consume(this);
 			module->setCellOnByDisplayPos(e.pos.x, e.pos.y, true, true);
 		}
-		if (e.action == GLFW_PRESS && e.button == GLFW_MOUSE_BUTTON_RIGHT) {
+		if (e.action == GLFW_PRESS && e.button == GLFW_MOUSE_BUTTON_LEFT && (e.mods & RACK_MOD_SHIFT)) {
 			e.consume(this);
 			module->setCellOnByDisplayPos(e.pos.x, e.pos.y, true, false);
 		}
