@@ -69,7 +69,7 @@ struct Grains : Module {
 	std::vector<float> sampleR;
 	int fileSampleRate = 44100;
 	double playPos = 0.0; // fractional position in sample frames
-	std::string statusMsg = "Load WAV from context menu";
+	std::string statusMsg = "Load WAV from module menu";
 	float silenceThreshold = 0.02f;
 	bool embedInPatch = false;
 	bool bufferDirty = false;
@@ -233,7 +233,7 @@ struct Grains : Module {
 		sampleR.clear();
 		samplePath.clear();
 		playPos = 0.0;
-		statusMsg = "Load WAV from context menu";
+		statusMsg = "Load WAV from module menu";
 		for (auto &g : grains) g.active = false;
 		spawnAccum = 0.0;
 	}

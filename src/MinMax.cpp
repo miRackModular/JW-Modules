@@ -21,13 +21,9 @@ struct MinMax : Module {
 	};
 
 	float bufferX[BUFFER_SIZE] = {};
-	float bufferY[BUFFER_SIZE] = {};
 	int bufferIndex = 0;
 	float frameIndex = 0;
 
-	dsp::SchmittTrigger sumTrigger;
-	dsp::SchmittTrigger extTrigger;
-	bool lissajous = false;
 	dsp::SchmittTrigger resetTrigger;
 
 	MinMax() {
@@ -36,23 +32,6 @@ struct MinMax : Module {
 		configInput(X_INPUT, "X");
 	}
 	void process(const ProcessArgs &args) override;
-
-	json_t *dataToJson() override {
-		json_t *rootJ = json_object();
-		json_object_set_new(rootJ, "lissajous", json_integer((int) lissajous));
-		return rootJ;
-	}
-
-	void dataFromJson(json_t *rootJ) override {
-		json_t *sumJ = json_object_get(rootJ, "lissajous");
-		if (sumJ)
-			lissajous = json_integer_value(sumJ);
-
-	}
-
-	void onReset() override {
-		lissajous = false;
-	}
 };
 
 
@@ -66,20 +45,12 @@ void MinMax::process(const ProcessArgs &args) {
 		if (++frameIndex > frameCount) {
 			frameIndex = 0;
 			bufferX[bufferIndex] = inputs[X_INPUT].getVoltage();
-			bufferY[bufferIndex] = inputs[Y_INPUT].getVoltage();
 			bufferIndex++;
 		}
 	}
 
 	// Are we waiting on the next trigger?
 	if (bufferIndex >= BUFFER_SIZE) {
-		// Trigger immediately if external but nothing plugged in, or in Lissajous mode
-		if (lissajous) {
-			bufferIndex = 0;
-			frameIndex = 0;
-			return;
-		}
-
 		// Reset the Schmitt trigger so we don't trigger immediately if the input is high
 		if (frameIndex == 0) {
 			resetTrigger.reset();
@@ -124,7 +95,7 @@ struct MinMaxDisplay : LightWidget {
 			vpp = vmax - vmin;
 		}
 	};
-	Stats statsX, statsY;
+	Stats statsX;
 
 	MinMaxDisplay() {
 	}
@@ -147,7 +118,6 @@ struct MinMaxDisplay : LightWidget {
 			if (++frame >= 4) {
 				frame = 0;
 				statsX.calculate(module->bufferX);
-				statsY.calculate(module->bufferY);
 			}
 			drawStats(args, Vec(0, 20), "X", &statsX);
 		// }
