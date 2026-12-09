@@ -788,7 +788,7 @@ struct NoteSeq16Display : LightWidget {
 				dragThumbOffset = (e.pos.y >= thumbY && e.pos.y <= thumbY + thumb.y)
 					? e.pos.y - thumbY : thumb.y * 0.5f;
 				updateScrollDrag();
-			} else if (e.pos.x < size.x && e.pos.y < size.y) {
+			} else if (e.pos.x < size.x && e.pos.y < size.y && (e.mods & RACK_MOD_SHIFT)) {
 				cellDragging = true;
 				currentlyTurningOn = !module->isCellOnByDisplayPos(e.pos.x + scrollX, e.pos.y + scrollY);
 				paintCell(e.pos);
@@ -862,7 +862,7 @@ struct NoteSeq16Display : LightWidget {
 		nvgRect(args.vg, 0, 0, box.size.x, box.size.y);
 		nvgFill(args.vg);
 
-		if(layer == 1){
+		// if(layer == 1){
 			int rows = getRows();
 			Vec size = gridSize();
 			nvgScissor(args.vg, 0, 0, size.x, size.y);
@@ -929,15 +929,16 @@ struct NoteSeq16Display : LightWidget {
 			if(module){
 				//cells
 				nvgFillColor(args.vg, nvgRGB(255, 151, 9));//orange
+				nvgAllowMergeSubpaths(args.vg);
+				nvgBeginPath(args.vg);
 				for(int i=0;i<rows * COLS;i++){
 					if(module->cells[i]){
 						int x = module->xFromI(i);
 						int y = module->yFromI(i);
-						nvgBeginPath(args.vg);
 						nvgRect(args.vg, x * HW, y * HW, HW, HW);
-						nvgFill(args.vg);
 					}
 				}
+				nvgFill(args.vg);
 
 				nvgStrokeWidth(args.vg, 2);
 
@@ -998,8 +999,8 @@ struct NoteSeq16Display : LightWidget {
 				nvgFillColor(args.vg, thumbColor);
 				nvgFill(args.vg);
 			}
-		}
-		Widget::drawLayer(args, layer);
+		// }
+		// Widget::drawLayer(args, layer);
 		nvgResetScissor(args.vg);
 		// nvgRestore(args.vg);
 	}
