@@ -31,7 +31,7 @@ struct SimpleClock : Module {
 	dsp::SchmittTrigger resetTrigger;
 	float runningLight = 0.0;
 	int clockMult = 1;
-	float phase = 0.0;
+	double phase = 0.0;
 	dsp::PulseGenerator gatePulse;
 	dsp::PulseGenerator resetPulse;
 	int stepCount = 0;
@@ -117,7 +117,7 @@ void SimpleClock::process(const ProcessArgs &args) {
 
 	bool nextStep = false;
 	if (running) {
-		float clockTime = powf(2.0, params[CLOCK_PARAM].getValue());
+		double clockTime = powf(2.0, params[CLOCK_PARAM].getValue());
 		clockTime = clockTime * clockMult;
 		phase += clockTime / args.sampleRate;
 		if (phase >= 1.0) {
